@@ -18,29 +18,23 @@ export default function AdminLogin() {
     setError("");
 
     try {
-      const { data, error } = await supabase
-        .from('admin_config')
-        .select('*')
-        .eq('id', 1)
-        .single();
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
 
-      if (error) throw error;
-
-      if (username === data.username && password === data.password) {
+      if (res.ok) {
         router.push("/admin/dashboard");
       } else {
-        setError("Invalid username or password");
+        const data = await res.json();
+        setError(data.error || "Invalid username or password");
         setIsLoading(false);
       }
     } catch (error) {
       console.error("Login Error:", error);
-      // Fallback to default if table not setup yet
-      if (username === "admin" && password === "admin123") {
-        router.push("/admin/dashboard");
-      } else {
-        setError("Invalid credentials or server error.");
-        setIsLoading(false);
-      }
+      setError("Something went wrong. Please try again.");
+      setIsLoading(false);
     }
   };
 

@@ -20,9 +20,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const router = useRouter();
 
-  const handleLogout = () => {
-    // In a real app, clear Firebase Auth session here
-    router.push("/admin/login");
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      router.push("/admin/login");
+    } catch (error) {
+      console.error("Logout failed", error);
+      // Fallback redirect
+      router.push("/admin/login");
+    }
   };
 
   const navItems = [

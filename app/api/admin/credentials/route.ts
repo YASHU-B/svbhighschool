@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
+    // Check for session cookie
+    const session = req.cookies.get('admin_session');
+    if (!session || session.value !== 'authenticated') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const { data, error } = await supabase
       .from('admin_config')
       .select('username')
@@ -21,6 +27,12 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    // Check for session cookie
+    const session = req.cookies.get('admin_session');
+    if (!session || session.value !== 'authenticated') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const body = await req.json();
     const { username, password } = body;
 
