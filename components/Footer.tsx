@@ -54,7 +54,7 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               <li className="leading-relaxed">Prakasam Rd, Nagari,<br />Andhra Pradesh 517590</li>
               <li className="text-primary-green font-bold">09441135330</li>
-              <li>info@svbschoolnagari.com</li>
+              <li>svbngr6422@gmail.com</li>
             </ul>
           </div>
         </div>

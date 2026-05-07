@@ -56,7 +56,7 @@ export default function Contact() {
                 <Mail className="w-6 h-6 text-primary-green-light mt-1 flex-shrink-0" />
                 <div className="ml-4">
                   <p className="font-semibold text-lg mb-1">Email Address</p>
-                  <p className="text-blue-100 leading-relaxed">info@svbschoolnagari.com</p>
+                  <p className="text-blue-100 leading-relaxed">svbngr6422@gmail.com</p>
                 </div>
               </div>
 
