@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, User } from "lucide-react";
+import { supabase } from "@/lib/supabase";
 
 export default function AdminLogin() {
   const [username, setUsername] = useState("");
@@ -16,15 +17,31 @@ export default function AdminLogin() {
     setIsLoading(true);
     setError("");
 
-    // Simulate login for demo (admin / admin123)
-    setTimeout(() => {
-      if (username === "admin" && password === "admin123") {
+    try {
+      const { data, error } = await supabase
+        .from('admin_config')
+        .select('*')
+        .eq('id', 1)
+        .single();
+
+      if (error) throw error;
+
+      if (username === data.username && password === data.password) {
         router.push("/admin/dashboard");
       } else {
         setError("Invalid username or password");
         setIsLoading(false);
       }
-    }, 1000);
+    } catch (error) {
+      console.error("Login Error:", error);
+      // Fallback to default if table not setup yet
+      if (username === "admin" && password === "admin123") {
+        router.push("/admin/dashboard");
+      } else {
+        setError("Invalid credentials or server error.");
+        setIsLoading(false);
+      }
+    }
   };
 
   return (
